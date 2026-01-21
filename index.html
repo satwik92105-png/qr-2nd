@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Page Website</title>
+
+
+<!-- ANUJ BHAI CODING PLZ MATT CHERRNAA -->
+
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+}
+
+/* pages */
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  text-align:center;
+  color:white;
+}
+
+/* active page */
+.page.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* backgrounds */
+#page1{ background:url("https://i.postimg.cc/ZnrjXtKW/download.jpg") center/cover no-repeat; }
+#page2{ background:url("https://i.postimg.cc/QCHhqm88/gato.jpg") center/cover no-repeat; }
+#page3{ background:url("https://i.postimg.cc/c1bxXvvf/download-(1).jpg") center/cover no-repeat; }
+
+/* page 3 image */
+#page3 img{
+  width:250px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+/* navigation */
+.nav{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+}
+button{
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:20px;
+  background:#ff6fa5;
+  color:white;
+  cursor:pointer;
+  margin:0 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1 style="color: red;"> Happyyyy birrrthdayy gurlyy </h1>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1> Mmmuhhhhhhh plzzzz click next mam > > > >> > > > >> > > > >>> </h1>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div>
+        <h1> Mam sorry ye bhi nhi tha wapis qr scan krona <?h1>
+</div>
+  <img src="https://i.postimg.cc/hGxZWdGL/qrcode.jpg">
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button onclick="prev()">⬅ Back</button>
+  <button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+function showPage(n){
+  pages.forEach(p => p.classList.remove("active"));
+  pages[n].classList.add("active");
+}
+
+function next(){
+  if(current < pages.length - 1){
+    current++;
+    showPage(current);
+  }
+}
+
+function prev(){
+  if(current > 0){
+    current--;
+    showPage(current);
+  }
+}
+</script>
+
+</body>
+</html>
